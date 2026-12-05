@@ -87,13 +87,17 @@ class Router implements RouterInterface
      */
     public function require(string $file) : void
     {
-        foreach ($this->dependencies as $varName => $varValue) {
-            $$varName = $varValue;
-        }
-
         if (file_exists($file)) {
+            foreach ($this->dependencies as $varName => $varValue) {
+                $$varName = $varValue;
+            }
+
             require_once $file;
         } else {
+            foreach ($this->dependencies as $varName => $varValue) {
+                $$varName = $varValue;
+            }
+
             $this->handleNotFound();
         }
         exit;
